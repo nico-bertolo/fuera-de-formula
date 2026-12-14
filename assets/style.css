@@ -1,7 +1,7 @@
 /* Fuera de Fórmula — carta de ventas */
 :root{
   --body:"Inter Tight",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  --display:"Archivo",var(--body);--stretch:100%;--dw:650;--ls:-.03em;--ds:1;--lh:1.06;
+  --display:"Archivo",var(--body);--stretch:100%;--dw:750;--ls:-.055em;--ds:1;--lh:.98;
   --blue:#1f45ff;--blue-h:#1534e0;
   --ease:cubic-bezier(.16,1,.3,1);
 }
@@ -32,7 +32,7 @@ b{font-weight:600;color:var(--ink)}
 .nav.scrolled .nav-in{background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);box-shadow:0 10px 30px -16px rgba(10,20,60,.3)}
 .logo{display:flex;align-items:center;gap:10px}
 .mark{width:24px;height:auto;color:var(--blue)}
-.logo span{font:var(--dw) 16.5px/1 var(--display);font-stretch:var(--stretch);letter-spacing:var(--ls);white-space:nowrap}
+.logo span{font:var(--dw) 17px/1 var(--display);letter-spacing:-.045em!important;font-stretch:var(--stretch);letter-spacing:var(--ls);white-space:nowrap}
 .nav nav{display:flex;align-items:center;gap:4px}
 .nl{font-size:14.5px;font-weight:500;color:var(--ink2);padding:6px 10px}
 .nl:hover{color:var(--ink)}
@@ -50,8 +50,8 @@ b{font-weight:600;color:var(--ink)}
 
 /* ---------- cabecera de la carta ---------- */
 .hero{padding:150px 24px 40px}
-.hero-in{max-width:900px;margin:0 auto;text-align:center}
-.h1{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(34px,5.2vw,62px) * var(--ds));line-height:var(--lh);letter-spacing:var(--ls);margin:0 auto 24px;text-wrap:balance}
+.hero-in{max-width:1080px;margin:0 auto;text-align:center}
+.h1{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(40px,6.6vw,84px) * var(--ds));line-height:var(--lh);letter-spacing:var(--ls);margin:0 auto 24px;text-wrap:balance}
 .sub{font-size:clamp(19px,1.9vw,22px);line-height:1.5;color:var(--ink2);margin:0 auto 34px;max-width:28em;text-wrap:balance}
 .ld{opacity:0;transform:translateY(14px);animation:up 1s var(--ease) forwards;animation-delay:calc(var(--d,0) * 60ms + 1.55s)}
 .no-intro .ld{animation-delay:calc(var(--d,0) * 40ms)}
@@ -65,16 +65,16 @@ b{font-weight:600;color:var(--ink)}
 .letter .strong{color:var(--ink);font-weight:600}
 .letter .aside{font-style:italic;color:var(--mute)}
 .letter .lead-in{color:var(--ink);font-weight:600;font-style:italic;margin-bottom:12px}
-.h2{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(27px,3.1vw,37px) * var(--ds));line-height:var(--lh);letter-spacing:var(--ls);margin:0 0 24px;text-wrap:balance}
+.h2{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(30px,3.9vw,48px) * var(--ds));line-height:1.02;letter-spacing:var(--ls);margin:0 0 24px;text-wrap:balance}
 .brand-h{margin-bottom:4px}
 .letter .brand-tag{color:var(--mute);margin-bottom:26px}
-.letter .pull{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(22px,2.4vw,27px) * var(--ds));line-height:1.25;letter-spacing:var(--ls);color:var(--ink);margin:34px 0;padding-left:20px;border-left:3px solid var(--blue)}
+.letter .pull{font-family:var(--display);font-stretch:var(--stretch);font-weight:var(--dw);font-size:calc(clamp(24px,2.7vw,32px) * var(--ds));line-height:1.08;letter-spacing:-.045em;color:var(--ink);margin:34px 0;padding-left:20px;border-left:3px solid var(--blue)}
 .bul{padding:0 0 0 22px;margin:6px 0 28px}
 .bul li{margin:0 0 12px;color:var(--ink2);padding-left:4px}
 .bul li::marker{color:var(--blue)}
 .nums{list-style:none;padding:0;margin:6px 0 0}
 .nums li{display:grid;grid-template-columns:40px 1fr;margin:0 0 24px;color:var(--ink2)}
-.nums span{font:var(--dw) 26px/1.15 var(--display);font-stretch:var(--stretch);color:var(--blue)}
+.nums span{font:var(--dw) 30px/1 var(--display);letter-spacing:-.05em;font-stretch:var(--stretch);color:var(--blue)}
 [data-theme="dark"] .nums span{color:var(--accent)}
 .nums b{display:block;margin-bottom:2px}
 .cta-in{margin:10px 0 0}
@@ -110,7 +110,7 @@ b{font-weight:600;color:var(--ink)}
   .mark{width:22px}
   .nl{display:none}
   .hero{padding:120px 20px 24px}
-  .h1{font-size:calc(33px * var(--ds));line-height:1.07}
+  .h1{font-size:calc(39px * var(--ds));line-height:1}
   .sub{font-size:18.5px}
   .hero .btn,.cta-in .btn{width:100%;justify-content:center}
   .letter{padding:0 20px}
