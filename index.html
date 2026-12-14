@@ -11,10 +11,10 @@
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600&display=swap">
 <script>
-/* Opciones de tipografía para titulares: ?f=archivo | unbounded | anybody (se recuerda al navegar) */
-(function(){try{var q=new URLSearchParams(location.search).get('f');if(q)sessionStorage.setItem('f',q);var f=q||sessionStorage.getItem('f');var m={unbounded:'Unbounded:wght@400..800',anybody:'Anybody:wdth,wght@50..150,100..900'};if(f&&m[f]){document.documentElement.dataset.font=f;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m[f]+'&display=swap';document.head.appendChild(l);}}catch(e){}document.documentElement.classList.add('js');})();
+/* Opciones de tipografía para titulares: ?f=bricolage|schibsted|familjen|instrument|archivo|newsreader|fraunces (se recuerda al navegar) */
+(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('f');if(q)sessionStorage.setItem('f',q);var f=q||sessionStorage.getItem('f');var m={schibsted:'Schibsted+Grotesk:wght@500..900',familjen:'Familjen+Grotesk:wght@500..700',instrument:'Instrument+Sans:wdth,wght@75..100,500..700',archivo:'Archivo:wdth,wght@62..125,100..900',newsreader:'Newsreader:opsz,wght@6..72,500..800',fraunces:'Fraunces:opsz,wght@9..144,500..900'};if(f){d.dataset.font=f;d.dataset.picker='1';if(m[f]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m[f]+'&display=swap';document.head.appendChild(l);}}if(new URLSearchParams(location.search).get('y'))d.classList.add('no-intro');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
@@ -31,12 +31,11 @@
   </div>
 </header>
 
+<div class="curtain" aria-hidden="true"><div class="disc"></div><svg class="c-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg></div>
 <section class="hero">
-  <div class="sky" aria-hidden="true"><div class="glow"></div><div class="planet"><i></i></div></div>
   <div class="hero-in">
     
-    <p class="kicker ld" style="--d:0">Fuera de Fórmula · Estrategia y ejecución comercial</p>
-    <h1 class="h1 ld-split">Si haces el mismo marketing que todo el mundo, ¿por qué vas a tener mejores resultados?</h1>
+    <h1 class="h1 ld">Si haces el mismo marketing que todo el mundo, ¿por qué vas a tener mejores resultados?</h1>
     <p class="sub ld" style="--d:9">Tu negocio no necesita hacer más marketing. Necesita hacerlo de otra manera.</p>
     <div class="ld" style="--d:11"><a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
@@ -45,88 +44,90 @@
 <main class="letter">
 
 <section class="sec">
-  <p class="rv big">Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.</p>
-  <p class="rv big strong">Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?</p>
-  <p class="rv ">Voy a meterme en tu negocio, analizar qué está pasando, detectar oportunidades que quizá estás pasando por alto y decidir contigo qué tenemos que cambiar. Después, me implico en plantear y ejecutar lo necesario para mejorar tus ventas y rentabilidad.</p>
+  <p class="big">Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.</p>
+  <p class="big strong">Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?</p>
+  <p class="">Voy a meterme en tu negocio, analizar qué está pasando, detectar oportunidades que quizá estás pasando por alto y decidir contigo qué tenemos que cambiar. Después, me implico en plantear y ejecutar lo necesario para mejorar tus ventas y rentabilidad.</p>
+  <div class="cta-in"><a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </section>
 
 <section class="sec">
-  <p class="kicker rv">Ahora dime si te suena esto…</p>
-  <h2 class="h2 split ">Tu negocio vende. El problema es que cada vez cuesta más conseguir los resultados que necesitas.</h2>
-  <p class="rv ">Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.</p>
-  <ul class="bul"><li class="rv">Tus lanzamientos ya no son tan rentables como antes.</li><li class="rv">Cada vez necesitas más esfuerzo o inversión para conseguir resultados similares.</li><li class="rv">Has probado VSL, embudos evergreen, webinars y otras fórmulas, pero ninguna termina de funcionar como esperabas.</li><li class="rv">Has probado anuncios en Meta, captas leads, pero no consigues que suficientes se conviertan en clientes.</li><li class="rv">No sabes si necesitas cambiar tu oferta, tu comunicación, la captación o directamente tu forma de vender.</li><li class="rv">Tienes la sensación de estar dando vueltas, probando mil cosas y gastando tiempo y dinero sin tener claro cuál debería ser el siguiente paso.</li></ul>
-  <p class="rv ">Y quizá lo que más te frustra es que no sabes exactamente qué tienes que cambiar.</p>
-  <p class="rv ">Porque no se trata de hacer más cosas. Ni de probar otra estrategia que te recomendó Fulanito (o el gurú de turno).</p>
-  <p class="pull split">Se trata de entender qué necesita tu negocio y dejar de tomar decisiones por inercia.</p>
+  <p class="lead-in">Ahora dime si te suena esto…</p>
+  <h2 class="h2 ">Tu negocio vende. El problema es que cada vez cuesta más conseguir los resultados que necesitas.</h2>
+  <p class="">Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.</p>
+  <ul class="bul"><li>Tus lanzamientos ya no son tan rentables como antes.</li><li>Cada vez necesitas más esfuerzo o inversión para conseguir resultados similares.</li><li>Has probado VSL, embudos evergreen, webinars y otras fórmulas, pero ninguna termina de funcionar como esperabas.</li><li>Has probado anuncios en Meta, captas leads, pero no consigues que suficientes se conviertan en clientes.</li><li>No sabes si necesitas cambiar tu oferta, tu comunicación, la captación o directamente tu forma de vender.</li><li>Tienes la sensación de estar dando vueltas, probando mil cosas y gastando tiempo y dinero sin tener claro cuál debería ser el siguiente paso.</li></ul>
+  <p class="">Y quizá lo que más te frustra es que no sabes exactamente qué tienes que cambiar.</p>
+  <p class="">Porque no se trata de hacer más cosas. Ni de probar otra estrategia que te recomendó Fulanito (o el gurú de turno).</p>
+  <p class="pull">Se trata de entender qué necesita tu negocio y dejar de tomar decisiones por inercia.</p>
 </section>
 
 <section class="sec">
-  <h2 class="h2 split ">No necesitas otra agencia. Necesitas a alguien que se meta en tu negocio hasta el fondo.</h2>
-  <p class="rv ">Mira. No voy a llegar con un paquete de servicios como si fuera la carta de un restaurante. Ni a decirte que necesitas otro embudo, más publicidad o un nuevo lanzamiento.</p>
-  <p class="rv ">Primero quiero entender cómo funciona tu negocio, qué estás haciendo, qué está fallando y dónde hay oportunidades que no estás aprovechando.</p>
-  <p class="rv ">A partir de ahí, definimos qué hay que cambiar, cómo lo vamos a hacer y nos ponemos manos a la obra.</p>
-  <p class="rv ">Me integro en tu equipo para pensar, planificar, dirigir y ejecutar. Desde la estrategia comercial y la captación hasta el copywriting, las campañas, los embudos, los lanzamientos y todo lo que necesitemos poner en marcha.</p>
-  <p class="pull split">No se trata de hacer más cosas. Se trata de hacer las que tu negocio necesita.</p>
-  <p class="rv strong">Y no, no voy a darte siempre la razón. Si creo que estás tomando una decisión equivocada, te lo voy a decir.</p>
+  <h2 class="h2 ">No necesitas otra agencia. Necesitas a alguien que se meta en tu negocio hasta el fondo.</h2>
+  <p class="">Mira. No voy a llegar con un paquete de servicios como si fuera la carta de un restaurante. Ni a decirte que necesitas otro embudo, más publicidad o un nuevo lanzamiento.</p>
+  <p class="">Primero quiero entender cómo funciona tu negocio, qué estás haciendo, qué está fallando y dónde hay oportunidades que no estás aprovechando.</p>
+  <p class="">A partir de ahí, definimos qué hay que cambiar, cómo lo vamos a hacer y nos ponemos manos a la obra.</p>
+  <p class="">Me integro en tu equipo para pensar, planificar, dirigir y ejecutar. Desde la estrategia comercial y la captación hasta el copywriting, las campañas, los embudos, los lanzamientos y todo lo que necesitemos poner en marcha.</p>
+  <p class="pull">No se trata de hacer más cosas. Se trata de hacer las que tu negocio necesita.</p>
+  <p class="strong">Y no, no voy a darte siempre la razón. Si creo que estás tomando una decisión equivocada, te lo voy a decir.</p>
 </section>
 
 <section class="sec brand-sec">
-  <div class="brand rv"><svg class="brand-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><div><p class="brand-name">Fuera de Fórmula</p><p class="brand-tag">Dirección estratégica y ejecución comercial</p></div></div>
-  <p class="rv ">No soy una agencia a la que le pides unos anuncios en Meta, ni un copywriter al que le pides una secuencia de emails, ni un consultor que te entrega un documento con recomendaciones y desaparece.</p>
-  <p class="rv ">Me incorporo a tu negocio para entenderlo, cuestionar lo que haga falta —porque sí, te haré preguntas incómodas— y decidir qué necesitamos cambiar para mejorar tus ventas y rentabilidad.</p>
-  <p class="rv strong">Y después, me implico en llevarlo a la práctica.</p>
+  <h2 class="h2 brand-h">Fuera de Fórmula</h2>
+  <p class="brand-tag">Dirección estratégica y ejecución comercial</p>
+  <p class="">No soy una agencia a la que le pides unos anuncios en Meta, ni un copywriter al que le pides una secuencia de emails, ni un consultor que te entrega un documento con recomendaciones y desaparece.</p>
+  <p class="">Me incorporo a tu negocio para entenderlo, cuestionar lo que haga falta —porque sí, te haré preguntas incómodas— y decidir qué necesitamos cambiar para mejorar tus ventas y rentabilidad.</p>
+  <p class="strong">Y después, me implico en llevarlo a la práctica.</p>
+  <div class="cta-in"><a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
 </section>
 
 <section class="sec">
-  <h2 class="h2 split ">¿En qué puedo meterme?</h2>
-  <p class="rv ">En lo que tu negocio necesite. Por ejemplo:</p>
-  <ul class="bul"><li class="rv"><b>Estrategia comercial:</b> revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.</li><li class="rv"><b>Captación de clientes:</b> definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.</li><li class="rv"><b>Copywriting y comunicación:</b> trabajar tus mensajes, anuncios, páginas, emails y argumentos de venta para que comuniquen mejor el valor de lo que ofreces.</li><li class="rv"><b>Publicidad en Meta Ads:</b> plantear, lanzar y optimizar campañas de captación y venta.</li><li class="rv"><b>Embudos y automatizaciones:</b> diseñar e implementar sistemas de venta, desde VSL y páginas de venta hasta secuencias de email y automatizaciones.</li><li class="rv"><b>Lanzamientos:</b> definir la estrategia y coordinar la captación, la comunicación y las acciones necesarias para llevarlos a cabo.</li><li class="rv"><b>Contenido orgánico:</b> establecer una dirección de contenidos, planificar publicaciones y desarrollar ideas y guiones alineados con tu estrategia comercial.</li></ul>
-  <p class="rv strong">No significa que vayamos a hacerlo todo.</p>
-  <p class="rv ">Significa que no voy a intentar “venderte” un servicio que quizá no necesitas. Primero veremos qué tiene sentido para tu negocio y después decidimos qué ponemos en marcha.</p>
+  <h2 class="h2 ">¿En qué puedo meterme?</h2>
+  <p class="">En lo que tu negocio necesite. Por ejemplo:</p>
+  <ul class="bul"><li><b>Estrategia comercial:</b> revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.</li><li><b>Captación de clientes:</b> definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.</li><li><b>Copywriting y comunicación:</b> trabajar tus mensajes, anuncios, páginas, emails y argumentos de venta para que comuniquen mejor el valor de lo que ofreces.</li><li><b>Publicidad en Meta Ads:</b> plantear, lanzar y optimizar campañas de captación y venta.</li><li><b>Embudos y automatizaciones:</b> diseñar e implementar sistemas de venta, desde VSL y páginas de venta hasta secuencias de email y automatizaciones.</li><li><b>Lanzamientos:</b> definir la estrategia y coordinar la captación, la comunicación y las acciones necesarias para llevarlos a cabo.</li><li><b>Contenido orgánico:</b> establecer una dirección de contenidos, planificar publicaciones y desarrollar ideas y guiones alineados con tu estrategia comercial.</li></ul>
+  <p class="strong">No significa que vayamos a hacerlo todo.</p>
+  <p class="">Significa que no voy a intentar “venderte” un servicio que quizá no necesitas. Primero veremos qué tiene sentido para tu negocio y después decidimos qué ponemos en marcha.</p>
 </section>
 
 <section class="sec">
-  <h2 class="h2 split ">Aquí hablas conmigo. Directamente.</h2>
-  <p class="rv ">No vas a tener que explicar tu negocio a tres personas distintas, perseguir a una agencia para saber cómo van las cosas o preguntarte cómo va la estrategia que hemos montado. Trabajas directamente conmigo.</p>
-  <p class="kicker rv">¿Cómo nos organizamos?</p>
-  <ul class="bul"><li class="rv"><b>Una reunión al mes:</b> revisamos cómo está avanzando el negocio, qué hemos puesto en marcha, qué resultados estamos viendo y cuáles son los siguientes hitos.</li><li class="rv"><b>Seguimiento por WhatsApp:</b> vamos hablando durante el trabajo para compartir avances, resolver dudas y coordinar lo que vaya surgiendo.</li><li class="rv"><b>Una herramienta de seguimiento compartida:</b> tendrás claro dónde estamos, qué estamos trabajando y cuáles son los próximos hitos.</li></ul>
-  <p class="rv ">Y si surge algo urgente, nos reunimos en ese momento. No vamos a esperar a la siguiente reunión mensual.</p>
-  <p class="rv ">La idea es sencilla: sabes quién está llevando tu estrategia, tienes comunicación directa conmigo y puedes seguir cómo avanza el trabajo sin tener que ir detrás de nadie.</p>
+  <h2 class="h2 ">Aquí hablas conmigo. Directamente.</h2>
+  <p class="">No vas a tener que explicar tu negocio a tres personas distintas, perseguir a una agencia para saber cómo van las cosas o preguntarte cómo va la estrategia que hemos montado. Trabajas directamente conmigo.</p>
+  <p class="lead-in">¿Cómo nos organizamos?</p>
+  <ul class="bul"><li><b>Una reunión al mes:</b> revisamos cómo está avanzando el negocio, qué hemos puesto en marcha, qué resultados estamos viendo y cuáles son los siguientes hitos.</li><li><b>Seguimiento por WhatsApp:</b> vamos hablando durante el trabajo para compartir avances, resolver dudas y coordinar lo que vaya surgiendo.</li><li><b>Una herramienta de seguimiento compartida:</b> tendrás claro dónde estamos, qué estamos trabajando y cuáles son los próximos hitos.</li></ul>
+  <p class="">Y si surge algo urgente, nos reunimos en ese momento. No vamos a esperar a la siguiente reunión mensual.</p>
+  <p class="">La idea es sencilla: sabes quién está llevando tu estrategia, tienes comunicación directa conmigo y puedes seguir cómo avanza el trabajo sin tener que ir detrás de nadie.</p>
 </section>
 
 <section class="sec">
-  <p class="kicker rv">¿Qué cambia cuando trabajamos juntos?</p>
-  <h2 class="h2 split ">No se trata de hacer más marketing. Ni de copiar lo que hace la competencia.</h2>
-  <p class="rv ">Cuando me meto en tu negocio, el objetivo no es llenar tu calendario de mil tareas y acciones. Tampoco vamos a poner en marcha otro embudo porque ahora está de moda.</p>
-  <p class="rv strong">El objetivo es que dejes de tomar decisiones a ciegas y tengas claro qué hacer para mejorar tus ventas.</p>
-  <p class="kicker rv">¿Y qué conseguimos con ello?</p>
+  <p class="lead-in">¿Qué cambia cuando trabajamos juntos?</p>
+  <h2 class="h2 ">No se trata de hacer más marketing. Ni de copiar lo que hace la competencia.</h2>
+  <p class="">Cuando me meto en tu negocio, el objetivo no es llenar tu calendario de mil tareas y acciones. Tampoco vamos a poner en marcha otro embudo porque ahora está de moda.</p>
+  <p class="strong">El objetivo es que dejes de tomar decisiones a ciegas y tengas claro qué hacer para mejorar tus ventas.</p>
+  <p class="lead-in">¿Y qué conseguimos con ello?</p>
   <ol class="nums">
-    <li class="rv"><span>1</span><div><b>Saber qué tienes que hacer para vender más.</b> Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.</div></li>
-    <li class="rv"><span>2</span><div><b>Dejar de invertir tiempo y dinero en acciones que no tienen sentido.</b> Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.</div></li>
-    <li class="rv"><span>3</span><div><b>Tener una comunicación que realmente represente a tu negocio.</b> Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.</div></li>
-    <li class="rv"><span>4</span><div><b>Dejar de depender eternamente de lo que antes funcionaba.</b> Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.</div></li>
+    <li><span>1</span><div><b>Saber qué tienes que hacer para vender más.</b> Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.</div></li>
+    <li><span>2</span><div><b>Dejar de invertir tiempo y dinero en acciones que no tienen sentido.</b> Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.</div></li>
+    <li><span>3</span><div><b>Tener una comunicación que realmente represente a tu negocio.</b> Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.</div></li>
+    <li><span>4</span><div><b>Dejar de depender eternamente de lo que antes funcionaba.</b> Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.</div></li>
   </ol>
 </section>
 
 <section class="sec">
-  <h2 class="h2 split ">Mira, yo no aprendí marketing con un cursito de 300 euros.</h2>
-  <p class="rv aside">(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).</p>
-  <div class="figs rv"><div><b>2014</b><span>Empecé en Meta</span></div><div><b>37</b><span>Sectores</span></div><div><b>70.000 €</b><span>En 15 días</span></div></div>
-  <p class="rv ">Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.</p>
-  <p class="rv ">Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.</p>
-  <p class="rv ">El motivo es otro:</p>
-  <p class="pull split">No hay dos negocios que necesiten exactamente lo mismo.</p>
-  <p class="rv ">Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.</p>
-  <p class="rv strong">Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</p>
+  <h2 class="h2 ">Mira, yo no aprendí marketing con un cursito de 300 euros.</h2>
+  <p class="aside">(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).</p>
+  <p class="">Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.</p>
+  <p class="">Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.</p>
+  <p class="">El motivo es otro:</p>
+  <p class="pull">No hay dos negocios que necesiten exactamente lo mismo.</p>
+  <p class="">Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.</p>
+  <p class="strong">Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</p>
 </section>
 
 <section class="sec contact" id="contacto">
-  <h2 class="h2 split ">Antes de probar otra estrategia, vamos a ver lo que pasa…</h2>
-  <p class="rv ">Cuéntame cómo estás vendiendo, qué has probado y qué te gustaría conseguir.</p>
-  <p class="rv ">Quiero conocer tu negocio, entender dónde estás ahora y ver qué sentido tendría hacer a partir de aquí.</p>
-  <p class="rv ">Si veo que puedo ayudarte, te contaré cómo trabajaría contigo. Y si no encajamos, también te lo diré. No tiene sentido que trabajemos juntos porque sí.</p>
+  <h2 class="h2 ">Antes de probar otra estrategia, vamos a ver lo que pasa…</h2>
+  <p class="">Cuéntame cómo estás vendiendo, qué has probado y qué te gustaría conseguir.</p>
+  <p class="">Quiero conocer tu negocio, entender dónde estás ahora y ver qué sentido tendría hacer a partir de aquí.</p>
+  <p class="">Si veo que puedo ayudarte, te contaré cómo trabajaría contigo. Y si no encajamos, también te lo diré. No tiene sentido que trabajemos juntos porque sí.</p>
   
-<form class="form rv" id="lead" novalidate>
+<form class="form" id="lead" novalidate>
   <div class="row">
     <label><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
@@ -140,21 +141,13 @@
 </main>
 
 <footer class="foot">
-  <div class="foot-glow" aria-hidden="true"></div>
   <div class="foot-in">
-    <div class="foot-top">
-      <div>
-        <svg class="foot-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
-        <p class="foot-claim">Dirección estratégica<br>y ejecución comercial.</p>
-      </div>
-      <a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    </div>
-    <div class="foot-word" aria-hidden="true">Fuera de<br>Fórmula</div>
-    <div class="foot-bottom">
-      <span>© 2026 Fuera de Fórmula</span>
-      <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
-    </div>
+    <a class="logo" href="/"><svg class="mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><span>Fuera de Fórmula</span></a>
+    <p>Dirección estratégica y ejecución comercial.</p>
+    <nav><a href="/">Inicio</a><a href="/sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+    <small>© 2026 Fuera de Fórmula</small>
   </div>
 </footer>
+<div class="picker" aria-label="Tipografías"><a href="?f=bricolage" data-f="bricolage">bricolage</a><a href="?f=schibsted" data-f="schibsted">schibsted</a><a href="?f=familjen" data-f="familjen">familjen</a><a href="?f=instrument" data-f="instrument">instrument</a><a href="?f=archivo" data-f="archivo">archivo</a><a href="?f=newsreader" data-f="newsreader">newsreader</a><a href="?f=fraunces" data-f="fraunces">fraunces</a></div>
 </body>
 </html>
