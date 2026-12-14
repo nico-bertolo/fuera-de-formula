@@ -27,7 +27,7 @@ const form = `
   <div class="form-ok" role="status" aria-live="polite">${mark('ok-mark')}<p class="ok-t">Recibido.</p><p>Lo leo con calma y te escribo.</p></div>
 </form>`;
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Inter+Tight:wght@400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=Inter+Tight:wght@400;500;600&display=swap';
 
 function shell({ theme, page, title, desc, hero, body }) {
   const base = theme === 'dark' ? '/oscura' : '';
@@ -48,8 +48,7 @@ function shell({ theme, page, title, desc, hero, body }) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <script>
-/* Opciones de tipografía para titulares: ?f=bricolage|schibsted|familjen|instrument|archivo|newsreader|fraunces (se recuerda al navegar) */
-(function(){var d=document.documentElement;d.classList.add('js');try{var q=new URLSearchParams(location.search).get('f');if(q)sessionStorage.setItem('f',q);var f=q||sessionStorage.getItem('f');var m={schibsted:'Schibsted+Grotesk:wght@500..900',familjen:'Familjen+Grotesk:wght@500..700',instrument:'Instrument+Sans:wdth,wght@75..100,500..700',archivo:'Archivo:wdth,wght@62..125,100..900',newsreader:'Newsreader:opsz,wght@6..72,500..800',fraunces:'Fraunces:opsz,wght@9..144,500..900'};if(f){d.dataset.font=f;d.dataset.picker='1';if(m[f]){var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m[f]+'&display=swap';document.head.appendChild(l);}}if(new URLSearchParams(location.search).get('y'))d.classList.add('no-intro');}catch(e){}})();
+(function(){var d=document.documentElement;d.classList.add('js');try{if(new URLSearchParams(location.search).get('y'))d.classList.add('no-intro');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
@@ -58,11 +57,7 @@ function shell({ theme, page, title, desc, hero, body }) {
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="${home}" aria-label="Fuera de Fórmula">${mark()}<span>Fuera de Fórmula</span></a>
-    <nav>
-      <a class="nl" href="${page === 'about' ? home : base + '/sobre-mi'}">${page === 'about' ? 'Inicio' : 'Sobre mí'}</a>
-      <a class="theme" href="${other}" aria-label="Ver versión ${theme === 'dark' ? 'clara' : 'oscura'}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></a>
-      <a class="btn btn-xs" href="#contacto"><span>Hablemos</span></a>
-    </nav>
+    <a class="btn btn-xs" href="#contacto"><span>Hablemos</span></a>
   </div>
 </header>
 
@@ -85,7 +80,6 @@ ${body}
     <small>© 2026 Fuera de Fórmula</small>
   </div>
 </footer>
-<div class="picker" aria-label="Tipografías">${['bricolage','schibsted','familjen','instrument','archivo','newsreader','fraunces'].map(f => `<a href="?f=${f}" data-f="${f}">${f}</a>`).join('')}</div>
 </body>
 </html>`;
 }

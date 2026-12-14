@@ -10,17 +10,6 @@
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // Cambio claro/oscuro manteniendo la posición (sin repetir la cortinilla)
-  const q = new URLSearchParams(location.search).get('y');
-  if (q) { history.replaceState(null, '', location.pathname); addEventListener('load', () => scrollTo(0, +q)); }
-  d.querySelector('.theme')?.addEventListener('click', e => {
-    e.preventDefault(); location.href = e.currentTarget.getAttribute('href') + '?y=' + Math.round(scrollY);
-  });
-
-  // Selector de tipografías: marca la activa
-  const f = d.documentElement.dataset.font || 'bricolage';
-  d.querySelectorAll('.picker a').forEach(a => a.classList.toggle('on', a.dataset.f === f));
-
   // Formulario (pendiente de conectar a un endpoint real)
   const form = d.getElementById('lead');
   if (!form) return;
