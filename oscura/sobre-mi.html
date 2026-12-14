@@ -4,14 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Sobre mí · Fuera de Fórmula</title>
-<meta name="description" content="Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre. Desde 2014, 37 sectores.">
-<meta name="theme-color" content="#0a0a0b">
+<meta name="description" content="Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre.">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="Sobre mí · Fuera de Fórmula">
-<meta property="og:description" content="Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre. Desde 2014, 37 sectores.">
+<meta property="og:description" content="Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre.">
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter+Tight:wght@400;500;600&display=swap">
+<script>
+/* Opciones de tipografía para titulares: ?f=archivo | unbounded | anybody (se recuerda al navegar) */
+(function(){try{var q=new URLSearchParams(location.search).get('f');if(q)sessionStorage.setItem('f',q);var f=q||sessionStorage.getItem('f');var m={unbounded:'Unbounded:wght@400..800',anybody:'Anybody:wdth,wght@50..150,100..900'};if(f&&m[f]){document.documentElement.dataset.font=f;var l=document.createElement('link');l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family='+m[f]+'&display=swap';document.head.appendChild(l);}}catch(e){}document.documentElement.classList.add('js');})();
+</script>
 <link rel="stylesheet" href="/assets/style.css">
 <script defer src="/assets/app.js"></script>
 </head>
@@ -19,94 +23,106 @@
 <header class="nav">
   <div class="nav-in">
     <a class="logo" href="/oscura" aria-label="Fuera de Fórmula"><svg class="mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><span>Fuera de Fórmula</span></a>
-    <nav class="links">
-      <a href="/oscura">Inicio</a><a href="/oscura#servicios">Servicios</a><a href="/oscura#como">Cómo trabajo</a><a href="/oscura/sobre-mi" aria-current="page">Sobre mí</a>
+    <nav>
+      <a class="nl" href="/oscura">Inicio</a>
+      <a class="theme" href="/sobre-mi" aria-label="Ver versión clara"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5a7.5 7.5 0 0 1 0 15z" fill="currentColor"/></svg></a>
+      <a class="btn btn-xs" href="#contacto"><span>Hablemos</span></a>
     </nav>
-    <a class="theme" href="/sobre-mi" aria-label="Ver versión clara"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></a>
-    <a class="btn btn-sm" href="#contacto"><span>Hablemos</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
   </div>
 </header>
-<main>
 
-<section class="panel hero">
-  <p class="label load">Sobre mí</p>
-  <h1 class="h1 load">Detrás de Fuera de Fórmula hay alguien <span class="soft">que no se conforma con hacer lo de siempre.</span></h1>
-  <p class="lead load">No te voy a contar que es mi vocación desde niño. Eso ya lo has leído en otras veinte webs. Lo que sí me gusta es meterme en los negocios, destriparlos y cuestionar lo que no tiene sentido. Ahí encuentro oportunidades que quizá nadie te ha contado.</p>
-  <div class="actions load"><a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
-</section>
-
-<section class="panel">
-  <div class="grid-2">
-    <div>
-      <p class="label">Desde 2014</p>
-      <h2 class="h2 rv">Cuando empecé, nadie vendía cursos ni mentorías.</h2>
-      <p class="p rv">Meta daba miedo. Solo Hawkers se atrevía a anunciarse allí. Desde entonces he trabajado en 37 sectores, con PYMES, alguna multinacional y algún referente que seguro conoces.</p>
-      <p class="p rv">Tengo carrera y dos másteres, pero lo que más me ha enseñado es trabajar con negocios reales y comprobar qué funciona y qué no. Puedes conocer todas las fórmulas, pero si no sabes cuándo usarlas, no sirven de mucho.</p>
-    </div>
+<section class="hero">
+  <div class="sky" aria-hidden="true"><div class="glow"></div><div class="planet"><i></i></div></div>
+  <div class="hero-in">
     
-    <div class="stats rv">
-      <div><b>2014</b><span>Empecé en publicidad digital</span></div>
-      <div><b>37</b><span>Sectores diferentes</span></div>
-      <div><b>70.000 €</b><span>Invertidos en 15 días</span></div>
-      <div><b>1 M€</b><span>Facturados en ese lanzamiento</span></div>
-    </div>
+    <p class="kicker ld" style="--d:0">Sobre mí</p>
+    <h1 class="h1 ld-split">Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre.</h1>
+    <div class="ld" style="--d:11"><a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
   </div>
 </section>
 
-<section class="panel">
-  <p class="label">Lo que he aprendido</p>
-  <h2 class="h2 rv">El marketing no puede ir por un lado y los números del negocio por otro.</h2>
-  <ol class="outs">
-    <li class="rv"><span class="num">01</span><div><h3>No hay dos negocios que necesiten lo mismo.</h3><p>Lo que funciona de maravilla para un cliente puede ser un desastre para otro.</p></div></li>
-    <li class="rv"><span class="num">02</span><div><h3>No siempre necesitas más publicidad.</h3><p>A veces toca revisar la oferta, cambiar la comunicación, mejorar la conversión o dejar de insistir en algo que ya no funciona.</p></div></li>
-    <li class="rv"><span class="num">03</span><div><h3>Facturar más no es lo mismo que ganar más.</h3><p>Puedes tener miles de leads y un lanzamiento espectacular, y aun así un negocio que no es tan rentable como debería. Por eso miro el negocio completo.</p></div></li>
-  </ol>
+<main class="letter">
+
+<section class="sec">
+  <p class="rv big">Mira, podría contarte que soy un apasionado del marketing, que me encanta ayudar a los negocios a crecer, y que es una vocación que tengo desde niño que leí blablabla.</p>
+  <p class="rv ">No me gustan esas cursiladas, ni vengo a “venderte la moto”. Seguro que todo eso lo has leído ya en otras veinte webs.</p>
+  <p class="rv strong">Pero prefiero contarte algo más interesante.</p>
+  <p class="rv ">Lo que sí me gusta es meterme en los negocios. Destriparlos. Entender cómo funcionan, qué hacen para captar clientes y cuestionar lo que no tiene sentido. Con todo eso puedo detectar oportunidades de negocio que quizá nadie te ha contado…</p>
+  <p class="rv ">Porque una cosa es hacer marketing y otra muy distinta es saber qué necesita un negocio para vender más y mejor. Sin perder tu esencia. Lo que quieres comunicar (sin sonar a vendedor de crecepelo).</p>
+  <p class="pull split">Ahí es donde empieza mi trabajo.</p>
 </section>
 
-<section class="panel dark">
-  <div class="grid-2">
-    <div>
-      <p class="label">Cómo soy trabajando</p>
-      <h2 class="h2 rv">No estoy aquí para darte siempre la razón.</h2>
-    </div>
-    <div class="rv">
-      <p class="p">Voy a hacerte preguntas, algunas incómodas. Voy a cuestionar decisiones y decirte cuándo creo que estás poniendo el foco donde no toca. No porque tenga la verdad absoluta, sino porque mi trabajo es ayudarte a decidir mejor. Y después, implicarme en llevarlo a la práctica.</p>
-      <p class="p">Trabajarás directamente conmigo, por WhatsApp, sabiendo siempre qué estamos haciendo y qué viene después.</p>
-      <p class="p strong">No tengo una fórmula que funcione para todo el mundo. Y tampoco quiero tenerla.</p>
-    </div>
-  </div>
+<section class="sec">
+  <p class="kicker rv">Since 2014</p>
+  <h2 class="h2 split ">Cuando empecé en publicidad digital, nadie vendía cursos ni mentorías.</h2>
+  <p class="rv ">Y Meta era una plataforma que daba miedo. Literal. Solo Hawkers se atrevía a anunciarse por allí…</p>
+  <div class="figs rv"><div><b>2014</b><span>Empecé en Meta</span></div><div><b>37</b><span>Sectores</span></div><div><b>1 M€</b><span>Facturación</span></div></div>
+  <p class="rv ">Desde entonces he trabajado en 37 sectores diferentes, gestionando cuentas de PYMES y alguna multinacional. Y también para algún referente que seguro conoces.</p>
+  <p class="rv ">Sé lo que es invertir 70.000 euros en 15 días, y ayudar a facturar un millón de euros.</p>
+  <p class="rv ">También tengo carrera y dos másteres. Aunque, sinceramente, buena parte de lo que más me ha enseñado ha sido trabajar con negocios reales, enfrentarme a problemas diferentes y comprobar qué funciona y qué no.</p>
+  <p class="rv strong">Porque puedes conocer todas las herramientas, estrategias y fórmulas del mercado, pero si no sabes cuándo tiene sentido utilizarlas, no sirven de mucho.</p>
 </section>
 
+<section class="sec">
+  <h2 class="h2 split ">¿Qué he aprendido después de tantos años?</h2>
+  <ul class="bul"><li class="rv">Que no hay dos negocios que necesiten exactamente lo mismo.</li><li class="rv">Que una estrategia que funciona de maravilla para un cliente puede ser un desastre para otro.</li><li class="rv">Que no siempre necesitas más publicidad. A veces necesitas revisar tu oferta, cambiar tu comunicación, mejorar la conversión o dejar de insistir en algo que ya no funciona.</li><li class="rv">Y que el marketing no puede ir por un lado y los números del negocio por otro.</li></ul>
+  <p class="rv ">Puedes conseguir miles de leads, hacer un lanzamiento espectacular o aumentar la facturación y, aun así, tener un negocio que no es tan rentable como debería.</p>
+  <p class="rv ">Por eso me gusta mirar más allá de las campañas y los embudos.</p>
+  <p class="pull split">Quiero entender el negocio completo.</p>
+</section>
 
-<section class="panel" id="contacto">
-  <div class="grid-2 contact">
-    <div>
-      <p class="label">Hablemos</p>
-      <h2 class="h2 rv">¿Vemos qué está pasando en tu negocio?</h2>
-      <p class="p rv">Si has llegado hasta aquí, quizá sea el momento de dejar de probar cosas por probar. Cuéntame cómo vendes, qué has probado y qué te gustaría conseguir.</p>
-      <p class="p rv">Si veo que puedo ayudarte, te cuento cómo trabajaría contigo. Y si no encajamos, también te lo diré. No tiene sentido trabajar juntos porque sí.</p>
-    </div>
-    <div class="rv">
-<form class="form" id="lead" novalidate>
+<section class="sec">
+  <h2 class="h2 split ">No estoy aquí para darte siempre la razón.</h2>
+  <p class="rv ">Si trabajamos juntos, voy a hacerte preguntas. Algunas serán incómodas.</p>
+  <p class="rv ">Voy a cuestionar decisiones, señalar cosas que quizá no estás viendo y decirte cuando creo que estás poniendo el foco donde no toca.</p>
+  <p class="rv ">No porque tenga la verdad absoluta, sino porque mi trabajo no consiste en darte la razón para que estés contento conmigo.</p>
+  <p class="rv strong">Consiste en ayudarte a tomar mejores decisiones para tu negocio. Y después, implicarme en llevarlas a la práctica.</p>
+  <p class="rv ">No quiero ser otro proveedor al que tienes que perseguir para saber cómo van las cosas. Trabajarás directamente conmigo, tendrás comunicación por WhatsApp y sabrás qué estamos haciendo y cuáles son los siguientes pasos.</p>
+</section>
+
+<section class="sec brand-sec">
+  <div class="brand rv"><svg class="brand-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><div><p class="brand-name">Por eso existe Fuera de Fórmula</p><p class="brand-tag">Dirección estratégica y ejecución comercial</p></div></div>
+  <p class="rv ">Porque estoy convencido de que muchos negocios no necesitan otra agencia, otro proveedor o una nueva estrategia sacada de una plantilla.</p>
+  <p class="rv ">Necesitan a alguien que entienda su negocio, tenga criterio para decidir qué hacer y se implique en ejecutarlo.</p>
+  <p class="pull split">Eso es lo que hago.</p>
+  <p class="rv ">No tengo una fórmula que vaya a funcionar para todo el mundo. Y tampoco quiero tenerla.</p>
+  <p class="rv strong">Prefiero entender tu negocio y encontrar lo que tiene sentido para ti.</p>
+</section>
+
+<section class="sec contact" id="contacto">
+  <h2 class="h2 split ">¿Vemos qué está pasando en tu negocio?</h2>
+  <p class="rv ">Si has llegado hasta aquí, quizá sea el momento de dejar de probar cosas por probar.</p>
+  <p class="rv ">Cuéntame cómo estás vendiendo, qué has probado y qué te gustaría conseguir. Quiero entender tu negocio antes de decirte qué haría yo.</p>
+  
+<form class="form rv" id="lead" novalidate>
   <div class="row">
     <label><span>Nombre</span><input name="nombre" autocomplete="name" required></label>
     <label><span>Email</span><input name="email" type="email" autocomplete="email" inputmode="email" required></label>
   </div>
-  <label><span>Web o Instagram de tu negocio</span><input name="web" autocomplete="url"></label>
-  <label><span>Cuéntame cómo vendes, qué has probado y qué quieres conseguir</span><textarea name="mensaje" rows="4" required></textarea></label>
-  <button class="btn btn-block" type="submit"><span>Vamos a ver qué está pasando</span><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
-  <p class="form-note">Te respondo yo, personalmente.</p>
-  <div class="form-ok" role="status" aria-live="polite"><p class="h3">Recibido.</p><p>Lo leo con calma y te escribo para ver qué está pasando en tu negocio.</p></div>
-</form></div>
-  </div>
+  <label><span>Web o Instagram</span><input name="web" autocomplete="url"></label>
+  <label><span>Cómo estás vendiendo, qué has probado y qué te gustaría conseguir</span><textarea name="mensaje" rows="4" required></textarea></label>
+  <button class="btn btn-block" type="submit"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  <div class="form-ok" role="status" aria-live="polite"><svg class="ok-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><p class="ok-t">Recibido.</p><p>Lo leo con calma y te escribo.</p></div>
+</form>
 </section>
-
 </main>
+
 <footer class="foot">
-  <a class="logo" href="/oscura"><svg class="mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg><span>Fuera de Fórmula</span></a>
-  <p>Dirección estratégica y ejecución comercial</p>
-  <nav><a href="/oscura">Inicio</a><a href="/oscura/sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
-  <small>© 2026</small>
+  <div class="foot-glow" aria-hidden="true"></div>
+  <div class="foot-in">
+    <div class="foot-top">
+      <div>
+        <svg class="foot-mark" viewBox="-8 -8 396 346" aria-hidden="true"><path d="M70 0 H380 L312 110 H152 L118 165 L146 220 H246 L178 330 H0 L58 236 L0 110 Z" fill="currentColor" stroke="currentColor" stroke-width="8" stroke-linejoin="round"/></svg>
+        <p class="foot-claim">Dirección estratégica<br>y ejecución comercial.</p>
+      </div>
+      <a class="btn" href="#contacto"><span>Vamos a ver qué está pasando</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="foot-word" aria-hidden="true">Fuera de<br>Fórmula</div>
+    <div class="foot-bottom">
+      <span>© 2026 Fuera de Fórmula</span>
+      <nav><a href="/oscura">Inicio</a><a href="/oscura/sobre-mi">Sobre mí</a><a href="#contacto">Contacto</a></nav>
+    </div>
+  </div>
 </footer>
 </body>
 </html>
