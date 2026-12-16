@@ -12,7 +12,7 @@ const cta = (t = 'Vamos a ver qué está pasando', href = '#contacto') => `<a cl
 const h2 = (t, cls = '') => `<h2 class="h2 ${cls}">${t}</h2>`;
 const p = (t, cls = '') => `<p class="${cls}">${t}</p>`;
 const ul = (items) => `<ul class="bul">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
-const quote = (t) => `<p class="pull">${t}</p>`;
+const quote = (t) => `<p class="strong">${t}</p>`;
 const ctaBlock = () => `<div class="rv cta-in">${cta()}</div>`;
 
 const form = `
@@ -27,7 +27,7 @@ const form = `
   <div class="form-ok" role="status" aria-live="polite">${mark('ok-mark')}<p class="ok-t">Recibido.</p><p>Lo leo con calma y te escribo.</p></div>
 </form>`;
 
-const FONTS = 'https://fonts.googleapis.com/css2?family=Archivo:wght@500..800&family=Inter+Tight:wght@400;500;600&display=swap';
+const FONTS = 'https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap';
 
 function shell({ theme, page, title, desc, hero, body }) {
   const base = theme === 'dark' ? '/oscura' : '';
@@ -87,19 +87,19 @@ ${body}
 // ---------- HOME (copy literal de Servicio) ----------
 const homeHero = `
     <h1 class="h1 ld">Si haces el mismo marketing que todo el mundo, ¿por qué vas a tener mejores resultados?</h1>
-    <p class="sub ld" style="--d:9">Tu negocio no necesita hacer más marketing. Necesita hacerlo de otra manera.</p>
-    <div class="ld" style="--d:11">${cta()}</div>`;
+    <p class="sub ld" style="--d:2">Tu negocio no necesita hacer más marketing. Necesita hacerlo de otra manera.</p>
+    <div class="ld" style="--d:3">${cta()}</div>`;
 
 const homeBody = `
 <section class="sec">
-  ${p('Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.', 'big')}
-  ${p('Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?', 'big strong')}
+  ${p('Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.')}
+  ${p('Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?', 'strong')}
   ${p('Voy a meterme en tu negocio, analizar qué está pasando, detectar oportunidades que quizá estás pasando por alto y decidir contigo qué tenemos que cambiar. Después, me implico en plantear y ejecutar lo necesario para mejorar tus ventas y rentabilidad.')}
   <div class="cta-in">${cta()}</div>
 </section>
 
 <section class="sec">
-  <p class="lead-in">Ahora dime si te suena esto…</p>
+  <p class="strong">Ahora dime si te suena esto…</p>
   ${h2('Tu negocio vende. El problema es que cada vez cuesta más conseguir los resultados que necesitas.')}
   ${p('Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.')}
   ${ul([
@@ -126,8 +126,8 @@ const homeBody = `
 </section>
 
 <section class="sec brand-sec">
-  <h2 class="h2 brand-h">Fuera de Fórmula</h2>
-  <p class="brand-tag">Dirección estratégica y ejecución comercial</p>
+  <h2 class="h2">Fuera de Fórmula</h2>
+  <p>Dirección estratégica y ejecución comercial</p>
   ${p('No soy una agencia a la que le pides unos anuncios en Meta, ni un copywriter al que le pides una secuencia de emails, ni un consultor que te entrega un documento con recomendaciones y desaparece.')}
   ${p('Me incorporo a tu negocio para entenderlo, cuestionar lo que haga falta —porque sí, te haré preguntas incómodas— y decidir qué necesitamos cambiar para mejorar tus ventas y rentabilidad.')}
   ${p('Y después, me implico en llevarlo a la práctica.', 'strong')}
@@ -153,7 +153,7 @@ const homeBody = `
 <section class="sec">
   ${h2('Aquí hablas conmigo. Directamente.')}
   ${p('No vas a tener que explicar tu negocio a tres personas distintas, perseguir a una agencia para saber cómo van las cosas o preguntarte cómo va la estrategia que hemos montado. Trabajas directamente conmigo.')}
-  <p class="lead-in">¿Cómo nos organizamos?</p>
+  <p class="strong">¿Cómo nos organizamos?</p>
   ${ul([
     '<b>Una reunión al mes:</b> revisamos cómo está avanzando el negocio, qué hemos puesto en marcha, qué resultados estamos viendo y cuáles son los siguientes hitos.',
     '<b>Seguimiento por WhatsApp:</b> vamos hablando durante el trabajo para compartir avances, resolver dudas y coordinar lo que vaya surgiendo.',
@@ -164,22 +164,22 @@ const homeBody = `
 </section>
 
 <section class="sec">
-  <p class="lead-in">¿Qué cambia cuando trabajamos juntos?</p>
+  <p class="strong">¿Qué cambia cuando trabajamos juntos?</p>
   ${h2('No se trata de hacer más marketing. Ni de copiar lo que hace la competencia.')}
   ${p('Cuando me meto en tu negocio, el objetivo no es llenar tu calendario de mil tareas y acciones. Tampoco vamos a poner en marcha otro embudo porque ahora está de moda.')}
   ${p('El objetivo es que dejes de tomar decisiones a ciegas y tengas claro qué hacer para mejorar tus ventas.', 'strong')}
-  <p class="lead-in">¿Y qué conseguimos con ello?</p>
-  <ol class="nums">
-    <li><span>1</span><div><b>Saber qué tienes que hacer para vender más.</b> Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.</div></li>
-    <li><span>2</span><div><b>Dejar de invertir tiempo y dinero en acciones que no tienen sentido.</b> Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.</div></li>
-    <li><span>3</span><div><b>Tener una comunicación que realmente represente a tu negocio.</b> Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.</div></li>
-    <li><span>4</span><div><b>Dejar de depender eternamente de lo que antes funcionaba.</b> Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.</div></li>
+  <p class="strong">¿Y qué conseguimos con ello?</p>
+  <ol class="ol">
+    <li><b>Saber qué tienes que hacer para vender más.</b> Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.</li>
+    <li><b>Dejar de invertir tiempo y dinero en acciones que no tienen sentido.</b> Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.</li>
+    <li><b>Tener una comunicación que realmente represente a tu negocio.</b> Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.</li>
+    <li><b>Dejar de depender eternamente de lo que antes funcionaba.</b> Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.</li>
   </ol>
 </section>
 
 <section class="sec">
   ${h2('Mira, yo no aprendí marketing con un cursito de 300 euros.')}
-  ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).', 'aside')}
+  ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).')}
   ${p('Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.')}
   ${p('Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.')}
   ${p('El motivo es otro:')}
@@ -199,11 +199,11 @@ const homeBody = `
 // ---------- SOBRE MÍ (copy literal) ----------
 const aboutHero = `
     <h1 class="h1 ld">Detrás de Fuera de Fórmula hay alguien que no se conforma con hacer lo de siempre.</h1>
-    <div class="ld" style="--d:11">${cta()}</div>`;
+    <div class="ld" style="--d:3">${cta()}</div>`;
 
 const aboutBody = `
 <section class="sec">
-  ${p('Mira, podría contarte que soy un apasionado del marketing, que me encanta ayudar a los negocios a crecer, y que es una vocación que tengo desde niño que leí blablabla.', 'big')}
+  ${p('Mira, podría contarte que soy un apasionado del marketing, que me encanta ayudar a los negocios a crecer, y que es una vocación que tengo desde niño que leí blablabla.')}
   ${p('No me gustan esas cursiladas, ni vengo a “venderte la moto”. Seguro que todo eso lo has leído ya en otras veinte webs.')}
   ${p('Pero prefiero contarte algo más interesante.', 'strong')}
   ${p('Lo que sí me gusta es meterme en los negocios. Destriparlos. Entender cómo funcionan, qué hacen para captar clientes y cuestionar lo que no tiene sentido. Con todo eso puedo detectar oportunidades de negocio que quizá nadie te ha contado…')}
@@ -212,7 +212,7 @@ const aboutBody = `
 </section>
 
 <section class="sec">
-  <p class="lead-in">Since 2014</p>
+  <p class="strong">Since 2014</p>
   ${h2('Cuando empecé en publicidad digital, nadie vendía cursos ni mentorías.')}
   ${p('Y Meta era una plataforma que daba miedo. Literal. Solo Hawkers se atrevía a anunciarse por allí…')}
   ${p('Desde entonces he trabajado en 37 sectores diferentes, gestionando cuentas de PYMES y alguna multinacional. Y también para algún referente que seguro conoces.')}

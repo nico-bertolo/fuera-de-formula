@@ -5,6 +5,10 @@
   const c = d.querySelector('.curtain');
   if (c) c.addEventListener('animationend', e => { if (e.animationName === 'lift') c.remove(); });
 
+  // Secciones: aparecen con desenfoque al llegar
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  d.querySelectorAll('.sec').forEach(s => io.observe(s));
+
   // Nav con fondo al bajar
   const nav = d.querySelector('.nav');
   const onScroll = () => nav.classList.toggle('scrolled', scrollY > 20);
