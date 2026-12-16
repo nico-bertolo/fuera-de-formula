@@ -16,7 +16,18 @@
 
   // Entradas al hacer scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  d.querySelectorAll('.letter p:not(.scrub), .h2, .bul, .ol, .cta-in, .form').forEach(el => io.observe(el));
+  d.querySelectorAll('.letter p:not(.scrub), .h2, .bul, .ol, .cta-in, .form, .grid, .nots, .bento, .box.pic').forEach(el => io.observe(el));
+
+  // Cifras que cuentan hasta su valor
+  const fmt = n => n.toLocaleString('es-ES');
+  const cio = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return; cio.unobserve(e.target);
+    const el = e.target, to = +el.dataset.count, plain = 'plain' in el.dataset, from = plain ? to - 14 : 0, t0 = performance.now(), dur = 1800;
+    if (reduce) return;
+    const step = t => { const k = Math.min(1, (t - t0) / dur), v = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 4))); el.textContent = plain ? v : fmt(v); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  d.querySelectorAll('[data-count]').forEach(el => cio.observe(el));
 
   // Frases clave: el texto se va encendiendo con el scroll
   const scrubs = [...d.querySelectorAll('.scrub')].map(el => {
