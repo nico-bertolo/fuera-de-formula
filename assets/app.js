@@ -7,6 +7,17 @@
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // Scroll suave (Lenis): hace que lo fijo, el parallax y los apilados se muevan con fluidez
+  if (window.Lenis && !reduce) {
+    const lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .95 });
+    const loop = t => { lenis.raf(t); requestAnimationFrame(loop); };
+    requestAnimationFrame(loop);
+    d.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = d.querySelector(a.getAttribute('href'));
+      if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -90, duration: 1.4 }); }
+    }));
+  }
+
   // Titulares de sección palabra a palabra
   d.querySelectorAll('.h2').forEach(h => {
     h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
@@ -64,7 +75,9 @@
       const k = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
       const e = 1 - Math.pow(1 - k, 2);
       const cx = (mob.matches ? 6 : 22) * (1 - e), ci = (mob.matches ? 10 : 12) * (1 - e), cr = 36 * (1 - e);
-      scaleImg.style.setProperty('--cx', cx + '%'); scaleImg.style.setProperty('--ci', ci + '%'); scaleImg.style.setProperty('--cr', cr + 'px');
+      const fig = scaleImg.parentElement;
+      fig.style.setProperty('--cx', cx + '%'); fig.style.setProperty('--ci', ci + '%'); fig.style.setProperty('--cr', cr + 'px');
+      fig.style.setProperty('--co', Math.min(1, Math.max(0, (k - .45) / .35)).toFixed(3));
       scaleImg.style.transform = `scale(${(1.15 - e * .15).toFixed(4)})`;
     }
     // Servicios: el carril avanza en horizontal mientras bajas

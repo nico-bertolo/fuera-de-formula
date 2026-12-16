@@ -75,6 +75,7 @@ function shell({ theme, page, title, desc, hero, body }) {
 (function(){var d=document.documentElement;d.classList.add('js');try{if(new URLSearchParams(location.search).get('y'))d.classList.add('no-intro');}catch(e){}})();
 </script>
 <link rel="stylesheet" href="/assets/style.css">
+<script defer src="/assets/lenis.min.js"></script>
 <script defer src="/assets/app.js"></script>
 </head>
 <body>
@@ -91,7 +92,6 @@ function shell({ theme, page, title, desc, hero, body }) {
     ${hero}
   </div>
 </section>
-${page === 'home' ? `<div class="scale-wrap"><figure class="scale-pic"><img src="/assets/img/equipo.webp" alt="Equipo trabajando en la estrategia" fetchpriority="high"></figure></div>` : ''}
 ${marquee('Algunas de las personas con las que he trabajado')}
 
 <main class="letter">
@@ -112,7 +112,8 @@ ${body}
 
 // ---------- HOME (copy literal de Servicio) ----------
 const homeHero = `
-    <h1 class="h1 ld">Si haces el mismo marketing que todo el mundo, ¿por qué vas a tener mejores resultados?</h1>
+    <p class="hero-eb ld"><span class="avs">${['richard-g','amaya','sara-traver','fede-nomad'].map(a => `<img src="/assets/clientes/${a}.webp" alt="" width="26" height="26">`).join('')}</span><span>Desde 2014 · 37 sectores · +1 M€ generados en un lanzamiento</span></p>
+    <h1 class="h1 ld" style="--d:1">Si haces el mismo marketing que todo el mundo, ¿por qué vas a tener mejores resultados?</h1>
     <p class="sub ld" style="--d:2">Tu negocio no necesita hacer más marketing. Necesita hacerlo de otra manera.</p>
     <div class="ld" style="--d:3">${cta()}</div>`;
 
@@ -139,7 +140,7 @@ const PAINS = [
   'No sabes si necesitas cambiar tu oferta, tu comunicación, la captación o directamente tu forma de vender.',
   'Tienes la sensación de estar dando vueltas, probando mil cosas y gastando tiempo y dinero sin tener claro cuál debería ser el siguiente paso.',
 ];
-const ROT = [-2.2, 1.6, -1.1, 2.1, -1.7, 1.2];
+const ROT = [-1.4, 1.1, -.8, 1.3, -1.1, .9];
 const SERVICES = [
   ['Estrategia comercial', 'Revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.'],
   ['Captación de clientes', 'Definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.'],
@@ -171,7 +172,7 @@ const homeBody = `
     ${p('Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.')}
   </div>
   <div class="deck stackset">
-    ${PAINS.map((t, i) => `<div class="dcard d${i % 3}" style="--i:${i};--r:${ROT[i]}deg"><span class="dc-n">0${i + 1}</span><p>${t}</p></div>`).join('')}
+    ${PAINS.map((t, i) => `<div class="dcard d${i % 3}" style="--i:${i};--r:${ROT[i]}deg"><figure class="dc-pic"><img src="/assets/img/p${i + 1}.webp" alt="" loading="lazy"></figure><div class="dc-body"><span class="dc-n">0${i + 1}</span><p>${t}</p></div></div>`).join('')}
   </div>
 </div>
 
@@ -246,7 +247,7 @@ const homeBody = `
   ${p('La idea es sencilla: sabes quién está llevando tu estrategia, tienes comunicación directa conmigo y puedes seguir cómo avanza el trabajo sin tener que ir detrás de nadie.')}
 </section>
 
-<figure class="strip bleed"><img src="/assets/img/reunion.webp" alt="Reunión de trabajo" loading="lazy" data-par="0.22"><figcaption>Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</figcaption></figure>
+<div class="scale-wrap bleed"><figure class="scale-pic"><img src="/assets/img/reunion.webp" alt="Reunión de trabajo" loading="lazy"><figcaption><span>Trabajas directamente conmigo.</span> Sin tener que ir detrás de nadie.</figcaption></figure></div>
 
 <!-- Qué cambia: título fijo, resultados apilados -->
 <div class="split wide">
@@ -271,22 +272,22 @@ const homeBody = `
   </div>
 </section>
 
-<!-- Quién: foto de fondo fija, el texto pasa por encima -->
-<section class="bgsec bleed">
-  <div class="bgsec-pic"><img src="/assets/img/presentacion.webp" alt="" loading="lazy"></div>
-  <div class="bgsec-in">
-    <div class="glass-card">
-      ${h2('Mira, yo no aprendí marketing con un cursito de 300 euros.')}
-      ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).')}
-      ${p('Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.')}
-      ${p('Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.')}
-      ${p('El motivo es otro:')}
-    </div>
-    <div class="glass-card big">
-      <p class="scrub band-t">No hay dos negocios que necesiten exactamente lo mismo.</p>
-      ${p('Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.')}
-      ${p('Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.', 'strong')}
-    </div>
+<!-- Quién: foto fija a la izquierda, texto a la derecha -->
+<div class="split wide flip">
+  <div class="split-l pin-pic"><figure class="tall-pic"><img src="/assets/img/presentacion.webp" alt="Presentando una estrategia a un equipo" loading="lazy" data-par></figure></div>
+  <div class="split-r">
+    ${h2('Mira, yo no aprendí marketing con un cursito de 300 euros.')}
+    ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).')}
+    ${p('Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.')}
+    ${p('Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.')}
+    ${p('El motivo es otro:', 'strong')}
+  </div>
+</div>
+<section class="truth bleed">
+  <div class="truth-in">
+    <h2 class="h2 truth-t">No hay dos negocios que necesiten exactamente lo mismo.</h2>
+    <p>Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.</p>
+    <p class="truth-s">Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</p>
   </div>
 </section>
 
