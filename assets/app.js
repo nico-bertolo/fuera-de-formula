@@ -5,9 +5,37 @@
   const c = d.querySelector('.curtain');
   if (c) c.addEventListener('animationend', e => { if (e.animationName === 'lift') c.remove(); });
 
-  // Secciones: aparecen con desenfoque al llegar
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  d.querySelectorAll('.sec').forEach(s => io.observe(s));
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Titulares de sección palabra a palabra
+  d.querySelectorAll('.h2').forEach(h => {
+    h.innerHTML = h.textContent.trim().split(/\s+/).map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ');
+  });
+  // Listas: cada punto entra con un pequeño retardo
+  d.querySelectorAll('.bul, .ol').forEach(l => [...l.children].forEach((li, i) => li.style.setProperty('--i', i)));
+
+  // Entradas al hacer scroll
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  d.querySelectorAll('.letter p:not(.scrub), .h2, .bul, .ol, .cta-in, .form').forEach(el => io.observe(el));
+
+  // Frases clave: el texto se va encendiendo con el scroll
+  const scrubs = [...d.querySelectorAll('.scrub')].map(el => {
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
+    return { el, ws: [...el.querySelectorAll('.sw')] };
+  });
+  let tick = false;
+  const paint = () => {
+    tick = false;
+    const vh = innerHeight;
+    for (const { el, ws } of scrubs) {
+      const r = el.getBoundingClientRect();
+      const p = reduce ? 1 : Math.min(1, Math.max(0, (vh * .88 - r.top) / (vh * .42)));
+      const n = Math.round(p * ws.length);
+      ws.forEach((w, i) => w.classList.toggle('on', i < n));
+    }
+  };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener('resize', paint); paint();
 
   // Nav con fondo al bajar
   const nav = d.querySelector('.nav');

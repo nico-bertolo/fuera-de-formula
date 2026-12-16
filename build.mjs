@@ -12,7 +12,7 @@ const cta = (t = 'Vamos a ver qué está pasando', href = '#contacto') => `<a cl
 const h2 = (t, cls = '') => `<h2 class="h2 ${cls}">${t}</h2>`;
 const p = (t, cls = '') => `<p class="${cls}">${t}</p>`;
 const ul = (items) => `<ul class="bul">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
-const quote = (t) => `<p class="strong">${t}</p>`;
+const quote = (t) => `<p class="strong scrub">${t}</p>`;
 const ctaBlock = () => `<div class="rv cta-in">${cta()}</div>`;
 
 const form = `
