@@ -23,6 +23,7 @@
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
     return { el, ws: [...el.querySelectorAll('.sw')] };
   });
+  const cards = [...d.querySelectorAll('.scard')];
   let tick = false;
   const paint = () => {
     tick = false;
@@ -33,6 +34,14 @@
       const n = Math.round(p * ws.length);
       ws.forEach((w, i) => w.classList.toggle('on', i < n));
     }
+    // Tarjetas apiladas: la de debajo se encoge un poco al taparla la siguiente
+    if (!reduce) cards.forEach((c, i) => {
+      const nx = cards[i + 1]; if (!nx) return;
+      const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
+      c.style.transform = `scale(${(1 - k * .05).toFixed(4)})`;
+      c.style.filter = k > .02 ? `brightness(${(1 - k * .06).toFixed(3)})` : '';
+    });
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
   addEventListener('resize', paint); paint();

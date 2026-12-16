@@ -13,6 +13,30 @@ const h2 = (t, cls = '') => `<h2 class="h2 ${cls}">${t}</h2>`;
 const p = (t, cls = '') => `<p class="${cls}">${t}</p>`;
 const ul = (items) => `<ul class="bul">${items.map(i => `<li>${i}</li>`).join('')}</ul>`;
 const quote = (t) => `<p class="strong scrub">${t}</p>`;
+
+// Clientes (datos sacados de las capturas de sus perfiles)
+const CLIENTS = [
+  ['amaya', 'relajateyeduca', 'Amaya de Miguel', '200 mil', 'Crianza respetuosa'],
+  ['richard-g', 'richard_gracia', 'Richard Gracia', '657 mil', 'Finanzas e inversión'],
+  ['sara-traver', 'saratraver_', 'Sara Traver', '88,3 mil', 'Sueño y crianza'],
+  ['fede-nomad', 'fede_nomad', 'Fede Nomad', '39,9 mil', 'Inversión inmobiliaria'],
+  ['laura-espejo', 'rubiayenfermera', 'Laura Espejo', '23,5 mil', 'Contenido para sanitarias'],
+  ['bea-merino', 'beatrizmerinoestilista', 'Beatriz Merino', '20,3 mil', 'Salón de autor'],
+  ['paula-k', 'paula.kalbermatten', 'Paula Kalbermatten', '15,5 mil', 'Nutrición y microbiota'],
+];
+const tick = `<svg class="vf" viewBox="0 0 24 24" aria-label="Verificado"><path fill="#1f8fff" d="M12 1.5l2.4 1.8 3-.2 1 2.8 2.6 1.6-.7 2.9 1.2 2.7-2.2 2 .1 3-2.9.8-1.5 2.6-2.9-.7L12 22.5l-2.4-1.8-2.9.7-1.5-2.6-2.9-.8.1-3-2.2-2 1.2-2.7-.7-2.9 2.6-1.6 1-2.8 3 .2z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const clientItem = ([img, user, name, fol, niche]) => `<div class="cl"><img src="/assets/clientes/${img}.webp" alt="${name}" width="40" height="40" loading="lazy"><div><p class="cl-u">@${user}${tick}</p><p class="cl-s">${fol} seguidores · ${niche}</p></div></div>`;
+const marquee = (label, rev = false) => `
+<div class="mq-block${rev ? ' rev' : ''}">
+  <p class="mq-label">${label}</p>
+  <div class="mq" aria-label="${label}"><div class="mq-track">${[...CLIENTS, ...CLIENTS].map(clientItem).join('')}</div></div>
+</div>`;
+// Tarjetas apilables
+const stack = (items) => `<div class="stack">${items.map((t, i) => {
+  const m = t.match(/^<b>(.*?):<\/b>\s*(.*)$/);
+  return `<article class="scard" style="--i:${i}"><span class="sc-n">${String(i + 1).padStart(2, '0')}</span><h3>${m[1]}</h3><p>${m[2].charAt(0).toUpperCase() + m[2].slice(1)}</p></article>`;
+}).join('')}</div>`;
+
 const ctaBlock = () => `<div class="rv cta-in">${cta()}</div>`;
 
 const form = `
@@ -67,6 +91,7 @@ function shell({ theme, page, title, desc, hero, body }) {
     ${hero}
   </div>
 </section>
+${marquee('Algunas de las personas con las que he trabajado')}
 
 <main class="letter">
 ${body}
@@ -137,7 +162,7 @@ const homeBody = `
 <section class="sec">
   ${h2('¿En qué puedo meterme?')}
   ${p('En lo que tu negocio necesite. Por ejemplo:')}
-  ${ul([
+  ${stack([
     '<b>Estrategia comercial:</b> revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.',
     '<b>Captación de clientes:</b> definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.',
     '<b>Copywriting y comunicación:</b> trabajar tus mensajes, anuncios, páginas, emails y argumentos de venta para que comuniquen mejor el valor de lo que ofreces.',
@@ -188,6 +213,7 @@ const homeBody = `
   ${p('Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.', 'strong')}
 </section>
 
+${marquee('Más de un millón de seguidores entre todos ellos', true)}
 <section class="sec contact" id="contacto">
   ${h2('Antes de probar otra estrategia, vamos a ver lo que pasa…')}
   ${p('Cuéntame cómo estás vendiendo, qué has probado y qué te gustaría conseguir.')}
