@@ -16,7 +16,7 @@
 
   // Entradas al hacer scroll
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
-  d.querySelectorAll('.letter p:not(.scrub), .h2, .bul, .ol, .cta-in, .form, .grid, .nots, .bento, .box.pic').forEach(el => io.observe(el));
+  d.querySelectorAll('.letter p:not(.scrub), .h2, .bul, .ol, .cta-in, .form, .grid, .nots, .bento, .box.pic, .tall-pic').forEach(el => io.observe(el));
 
   // Cifras que cuentan hasta su valor
   const fmt = n => n.toLocaleString('es-ES');
@@ -34,7 +34,11 @@
     el.innerHTML = el.textContent.trim().split(/\s+/).map(w => `<span class="sw">${w}</span>`).join(' ');
     return { el, ws: [...el.querySelectorAll('.sw')] };
   });
-  const cards = [...d.querySelectorAll('.scard')];
+  const stacks = [...d.querySelectorAll('.stack, .stackset')].map(c => [...c.children]);
+  const scaleWrap = d.querySelector('.scale-wrap'), scaleImg = scaleWrap && scaleWrap.querySelector('img');
+  const hs = d.querySelector('.hscroll'), hsTrack = hs && hs.querySelector('.hs-track'), hsBar = hs && hs.querySelector('.hs-bar');
+  const pars = [...d.querySelectorAll('[data-par]')];
+  const mob = matchMedia('(max-width: 640px)');
   let tick = false;
   const paint = () => {
     tick = false;
@@ -45,14 +49,40 @@
       const n = Math.round(p * ws.length);
       ws.forEach((w, i) => w.classList.toggle('on', i < n));
     }
-    // Tarjetas apiladas: la de debajo se encoge un poco al taparla la siguiente
-    if (!reduce) cards.forEach((c, i) => {
+    // Tarjetas apiladas: la de debajo se encoge y oscurece un poco al taparla la siguiente
+    if (!reduce) for (const cards of stacks) cards.forEach((c, i) => {
       const nx = cards[i + 1]; if (!nx) return;
       const a = c.getBoundingClientRect(), b = nx.getBoundingClientRect();
       const k = Math.min(1, Math.max(0, 1 - (b.top - a.top) / a.height));
-      c.style.transform = `scale(${(1 - k * .05).toFixed(4)})`;
-      c.style.filter = k > .02 ? `brightness(${(1 - k * .06).toFixed(3)})` : '';
+      const rot = getComputedStyle(c).getPropertyValue('--r') || '0deg';
+      c.style.transform = `rotate(${rot}) scale(${(1 - k * .06).toFixed(4)})`;
+      c.style.filter = k > .02 ? `brightness(${(1 - k * .12).toFixed(3)})` : '';
     });
+    // Foto de la cabecera: se abre hasta ocupar la pantalla
+    if (scaleImg) {
+      const r = scaleWrap.getBoundingClientRect();
+      const k = reduce ? 1 : Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      const e = 1 - Math.pow(1 - k, 2);
+      const cx = (mob.matches ? 6 : 22) * (1 - e), ci = (mob.matches ? 10 : 12) * (1 - e), cr = 36 * (1 - e);
+      scaleImg.style.setProperty('--cx', cx + '%'); scaleImg.style.setProperty('--ci', ci + '%'); scaleImg.style.setProperty('--cr', cr + 'px');
+      scaleImg.style.transform = `scale(${(1.15 - e * .15).toFixed(4)})`;
+    }
+    // Servicios: el carril avanza en horizontal mientras bajas
+    if (hs) {
+      const r = hs.getBoundingClientRect();
+      const k = Math.min(1, Math.max(0, -r.top / (r.height - vh)));
+      const max = hsTrack.scrollWidth - innerWidth;
+      hsTrack.style.transform = `translate3d(${(-max * k).toFixed(1)}px,0,0)`;
+      hsBar.style.setProperty('--hp', k.toFixed(4));
+    }
+    // Parallax en las fotos
+    if (!reduce) for (const im of pars) {
+      const r = im.parentElement.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) continue;
+      const f = parseFloat(im.dataset.par) || .1;
+      const c = (r.top + r.height / 2 - vh / 2) / vh;
+      im.style.transform = `translate3d(0,${(c * -f * 100).toFixed(2)}%,0) scale(1.08)`;
+    }
   };
   addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(paint); } }, { passive: true });
   addEventListener('resize', paint); paint();

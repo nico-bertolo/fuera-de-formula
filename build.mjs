@@ -91,6 +91,7 @@ function shell({ theme, page, title, desc, hero, body }) {
     ${hero}
   </div>
 </section>
+${page === 'home' ? `<div class="scale-wrap"><figure class="scale-pic"><img src="/assets/img/equipo.webp" alt="Equipo trabajando en la estrategia" fetchpriority="high"></figure></div>` : ''}
 ${marquee('Algunas de las personas con las que he trabajado')}
 
 <main class="letter">
@@ -129,33 +130,51 @@ const band = (text, dark = false, after = '') => `
     ${after}
   </div>
 </section>`;
-const pic = (name, alt, cls = '') => `<figure class="box pic ${cls}"><img src="/assets/img/${name}.webp" alt="${alt}" loading="lazy" decoding="async"></figure>`;
+const pic = (name, alt, cls = '') => `<figure class="box pic ${cls}"><img src="/assets/img/${name}.webp" alt="${alt}" loading="lazy" decoding="async" data-par></figure>`;
+const PAINS = [
+  'Tus lanzamientos ya no son tan rentables como antes.',
+  'Cada vez necesitas más esfuerzo o inversión para conseguir resultados similares.',
+  'Has probado VSL, embudos evergreen, webinars y otras fórmulas, pero ninguna termina de funcionar como esperabas.',
+  'Has probado anuncios en Meta, captas leads, pero no consigues que suficientes se conviertan en clientes.',
+  'No sabes si necesitas cambiar tu oferta, tu comunicación, la captación o directamente tu forma de vender.',
+  'Tienes la sensación de estar dando vueltas, probando mil cosas y gastando tiempo y dinero sin tener claro cuál debería ser el siguiente paso.',
+];
+const ROT = [-2.2, 1.6, -1.1, 2.1, -1.7, 1.2];
+const SERVICES = [
+  ['Estrategia comercial', 'Revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.'],
+  ['Captación de clientes', 'Definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.'],
+  ['Copywriting y comunicación', 'Trabajar tus mensajes, anuncios, páginas, emails y argumentos de venta para que comuniquen mejor el valor de lo que ofreces.'],
+  ['Publicidad en Meta Ads', 'Plantear, lanzar y optimizar campañas de captación y venta.'],
+  ['Embudos y automatizaciones', 'Diseñar e implementar sistemas de venta, desde VSL y páginas de venta hasta secuencias de email y automatizaciones.'],
+  ['Lanzamientos', 'Definir la estrategia y coordinar la captación, la comunicación y las acciones necesarias para llevarlos a cabo.'],
+  ['Contenido orgánico', 'Establecer una dirección de contenidos, planificar publicaciones y desarrollar ideas y guiones alineados con tu estrategia comercial.'],
+];
+const OUTCOMES = [
+  ['Saber qué tienes que hacer para vender más.', 'Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.'],
+  ['Dejar de invertir tiempo y dinero en acciones que no tienen sentido.', 'Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.'],
+  ['Tener una comunicación que realmente represente a tu negocio.', 'Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.'],
+  ['Dejar de depender eternamente de lo que antes funcionaba.', 'Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.'],
+];
 const homeBody = `
-<div class="bento wide">
-  <div class="box txt">
-    ${p('Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.')}
-    ${p('Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?', 'strong')}
-    ${p('Voy a meterme en tu negocio, analizar qué está pasando, detectar oportunidades que quizá estás pasando por alto y decidir contigo qué tenemos que cambiar. Después, me implico en plantear y ejecutar lo necesario para mejorar tus ventas y rentabilidad.')}
-    <div class="cta-in">${cta()}</div>
+<section class="sec intro">
+  ${p('Fíjate: la solución no siempre es poner en marcha más campañas, más embudos o más lanzamientos.')}
+  <p class="scrub big-scrub">Porque ¿y si el problema no está en hacer más cosas, sino en entender qué necesita realmente tu negocio?</p>
+  ${p('Voy a meterme en tu negocio, analizar qué está pasando, detectar oportunidades que quizá estás pasando por alto y decidir contigo qué tenemos que cambiar. Después, me implico en plantear y ejecutar lo necesario para mejorar tus ventas y rentabilidad.')}
+  <div class="cta-in">${cta()}</div>
+</section>
+
+<!-- Problemas: título fijo a la izquierda, mazo de tarjetas que se apila a la derecha -->
+<div class="split wide">
+  <div class="split-l">
+    <p class="eyebrow">Ahora dime si te suena esto…</p>
+    ${h2('Tu negocio vende. El problema es que cada vez cuesta más conseguir los resultados que necesitas.')}
+    ${p('Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.')}
   </div>
-  ${pic('estrategia', 'Sesión de estrategia con notas en la pared')}
+  <div class="deck stackset">
+    ${PAINS.map((t, i) => `<div class="dcard d${i % 3}" style="--i:${i};--r:${ROT[i]}deg"><span class="dc-n">0${i + 1}</span><p>${t}</p></div>`).join('')}
+  </div>
 </div>
 
-<section class="sec">
-  <p class="eyebrow">Ahora dime si te suena esto…</p>
-  ${h2('Tu negocio vende. El problema es que cada vez cuesta más conseguir los resultados que necesitas.')}
-  ${p('Seguramente ya has invertido en marketing, probado distintas estrategias y conseguido resultados. Pero últimamente tienes la sensación de que lo que antes funcionaba ya no responde igual.')}
-</section>
-<div class="grid pains wide">
-  ${[
-    'Tus lanzamientos ya no son tan rentables como antes.',
-    'Cada vez necesitas más esfuerzo o inversión para conseguir resultados similares.',
-    'Has probado VSL, embudos evergreen, webinars y otras fórmulas, pero ninguna termina de funcionar como esperabas.',
-    'Has probado anuncios en Meta, captas leads, pero no consigues que suficientes se conviertan en clientes.',
-    'No sabes si necesitas cambiar tu oferta, tu comunicación, la captación o directamente tu forma de vender.',
-    'Tienes la sensación de estar dando vueltas, probando mil cosas y gastando tiempo y dinero sin tener claro cuál debería ser el siguiente paso.',
-  ].map((t, i) => `<div class="tile" style="--i:${i}"><span class="tile-i">${ico.x}</span><p>${t}</p></div>`).join('')}
-</div>
 <div class="bento wide rev">
   ${pic('datos', 'Portátil con métricas de un negocio')}
   <div class="box ink">
@@ -165,17 +184,16 @@ const homeBody = `
   </div>
 </div>
 
-<section class="sec">
-  ${h2('No necesitas otra agencia. Necesitas a alguien que se meta en tu negocio hasta el fondo.')}
-</section>
-<div class="bento wide">
-  <div class="box txt">
+<!-- Agencia: foto fija con parallax a la izquierda, texto que corre a la derecha -->
+<div class="split wide flip">
+  <div class="split-l pin-pic"><figure class="tall-pic"><img src="/assets/img/plan.webp" alt="Planificando la estrategia" loading="lazy" data-par></figure></div>
+  <div class="split-r">
+    ${h2('No necesitas otra agencia. Necesitas a alguien que se meta en tu negocio hasta el fondo.')}
     ${p('Mira. No voy a llegar con un paquete de servicios como si fuera la carta de un restaurante. Ni a decirte que necesitas otro embudo, más publicidad o un nuevo lanzamiento.')}
     ${p('Primero quiero entender cómo funciona tu negocio, qué estás haciendo, qué está fallando y dónde hay oportunidades que no estás aprovechando.')}
     ${p('A partir de ahí, definimos qué hay que cambiar, cómo lo vamos a hacer y nos ponemos manos a la obra.')}
     ${p('Me integro en tu equipo para pensar, planificar, dirigir y ejecutar. Desde la estrategia comercial y la captación hasta el copywriting, las campañas, los embudos, los lanzamientos y todo lo que necesitemos poner en marcha.')}
   </div>
-  ${pic('plan', 'Planificando la estrategia con el portátil y papel')}
 </div>
 
 <section class="manifesto bleed">
@@ -195,21 +213,18 @@ const homeBody = `
   </div>
 </section>
 
-<section class="sec">
-  ${h2('¿En qué puedo meterme?')}
-  ${p('En lo que tu negocio necesite. Por ejemplo:')}
-  ${stack([
-    '<b>Estrategia comercial:</b> revisar tu oferta, tu modelo de venta y las oportunidades que quizá no estás aprovechando.',
-    '<b>Captación de clientes:</b> definir cómo atraer a las personas adecuadas y qué canales tienen sentido para tu negocio.',
-    '<b>Copywriting y comunicación:</b> trabajar tus mensajes, anuncios, páginas, emails y argumentos de venta para que comuniquen mejor el valor de lo que ofreces.',
-    '<b>Publicidad en Meta Ads:</b> plantear, lanzar y optimizar campañas de captación y venta.',
-    '<b>Embudos y automatizaciones:</b> diseñar e implementar sistemas de venta, desde VSL y páginas de venta hasta secuencias de email y automatizaciones.',
-    '<b>Lanzamientos:</b> definir la estrategia y coordinar la captación, la comunicación y las acciones necesarias para llevarlos a cabo.',
-    '<b>Contenido orgánico:</b> establecer una dirección de contenidos, planificar publicaciones y desarrollar ideas y guiones alineados con tu estrategia comercial.',
-  ])}
-  <div class="note">
-    ${p('No significa que vayamos a hacerlo todo.', 'strong')}
-    ${p('Significa que no voy a intentar “venderte” un servicio que quizá no necesitas. Primero veremos qué tiene sentido para tu negocio y después decidimos qué ponemos en marcha.')}
+<!-- Servicios: sección anclada con desplazamiento horizontal -->
+<section class="hscroll bleed" style="--n:${SERVICES.length}">
+  <div class="hs-sticky">
+    <div class="hs-head">
+      ${h2('¿En qué puedo meterme?')}
+      <p class="hs-sub">En lo que tu negocio necesite. Por ejemplo:</p>
+    </div>
+    <div class="hs-track">
+      ${SERVICES.map(([t, d], i) => `<article class="hcard hv${i % 3}"><span class="hc-n">${String(i + 1).padStart(2, '0')}</span><h3>${t}</h3><p>${d}</p></article>`).join('')}
+      <article class="hcard hnote"><h3>No significa que vayamos a hacerlo todo.</h3><p>Significa que no voy a intentar “venderte” un servicio que quizá no necesitas. Primero veremos qué tiene sentido para tu negocio y después decidimos qué ponemos en marcha.</p></article>
+    </div>
+    <div class="hs-bar"><i></i></div>
   </div>
 </section>
 
@@ -231,25 +246,20 @@ const homeBody = `
   ${p('La idea es sencilla: sabes quién está llevando tu estrategia, tienes comunicación directa conmigo y puedes seguir cómo avanza el trabajo sin tener que ir detrás de nadie.')}
 </section>
 
-<section class="sec">
-  <p class="eyebrow">¿Qué cambia cuando trabajamos juntos?</p>
-  ${h2('No se trata de hacer más marketing. Ni de copiar lo que hace la competencia.')}
-</section>
-<div class="bento wide">
-  <div class="box txt">
+<figure class="strip bleed"><img src="/assets/img/reunion.webp" alt="Reunión de trabajo" loading="lazy" data-par="0.22"><figcaption>Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</figcaption></figure>
+
+<!-- Qué cambia: título fijo, resultados apilados -->
+<div class="split wide">
+  <div class="split-l">
+    <p class="eyebrow">¿Qué cambia cuando trabajamos juntos?</p>
+    ${h2('No se trata de hacer más marketing. Ni de copiar lo que hace la competencia.')}
     ${p('Cuando me meto en tu negocio, el objetivo no es llenar tu calendario de mil tareas y acciones. Tampoco vamos a poner en marcha otro embudo porque ahora está de moda.')}
     ${p('El objetivo es que dejes de tomar decisiones a ciegas y tengas claro qué hacer para mejorar tus ventas.', 'strong')}
     <p class="eyebrow">¿Y qué conseguimos con ello?</p>
   </div>
-  ${pic('reunion', 'Reunión de trabajo en blanco y negro', 'bw')}
-</div>
-<div class="grid outs wide">
-  ${[
-    ['Saber qué tienes que hacer para vender más.', 'Qué vender, a quién, cómo hacerlo y qué pasos tenemos que dar. Sin hacer cosas a lo loco porque sí ni ir saltando de una estrategia a otra.'],
-    ['Dejar de invertir tiempo y dinero en acciones que no tienen sentido.', 'Identificamos qué está funcionando, qué no está dando resultados y dónde merece la pena poner el foco. Porque no necesitas seguir gastando recursos en estrategias que no responden a lo que tu negocio necesita.'],
-    ['Tener una comunicación que realmente represente a tu negocio.', 'Que dejes de sonar como cualquier otro experto de tu sector y transmitas por qué alguien debería elegirte a ti. Con mensajes que reflejen lo que haces, lo que defiendes y el valor real de tu oferta.'],
-    ['Dejar de depender eternamente de lo que antes funcionaba.', 'Si tus lanzamientos empiezan a perder rentabilidad o tu captación se está quedando corta, buscamos nuevas oportunidades y formas de vender. Para que tu negocio tenga una dirección clara y pueda seguir evolucionando.'],
-  ].map(([t, d], i) => `<div class="tile big" style="--i:${i}"><span class="tile-n">${i + 1}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
+  <div class="ostack stackset">
+    ${OUTCOMES.map(([t, d], i) => `<div class="ocard o${i % 2}" style="--i:${i}"><span class="tile-n">${i + 1}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
+  </div>
 </div>
 
 <section class="stats bleed">
@@ -261,17 +271,24 @@ const homeBody = `
   </div>
 </section>
 
-<div class="bento wide">
-  <div class="box txt">
-    ${h2('Mira, yo no aprendí marketing con un cursito de 300 euros.')}
-    ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).')}
-    ${p('Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.')}
-    ${p('Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.')}
-    ${p('El motivo es otro:')}
+<!-- Quién: foto de fondo fija, el texto pasa por encima -->
+<section class="bgsec bleed">
+  <div class="bgsec-pic"><img src="/assets/img/presentacion.webp" alt="" loading="lazy"></div>
+  <div class="bgsec-in">
+    <div class="glass-card">
+      ${h2('Mira, yo no aprendí marketing con un cursito de 300 euros.')}
+      ${p('(Aunque estudié Empresariales, y tengo un Máster en Dirección de Marketing y un MBA jajaj).')}
+      ${p('Empecé en 2014, cuando los únicos que hacían publi en Meta eran Hawkers. Desde entonces he trabajado en 37 sectores diferentes, colaborado con agencias y participado en proyectos y lanzamientos de gran envergadura.')}
+      ${p('Sé lo que es invertir 70.000 euros en publicidad en 15 días para luego facturar 1 millón de euros. Y no te digo esto para fardar.')}
+      ${p('El motivo es otro:')}
+    </div>
+    <div class="glass-card big">
+      <p class="scrub band-t">No hay dos negocios que necesiten exactamente lo mismo.</p>
+      ${p('Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.')}
+      ${p('Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.', 'strong')}
+    </div>
   </div>
-  ${pic('presentacion', 'Presentando una estrategia a un equipo')}
-</div>
-${band('No hay dos negocios que necesiten exactamente lo mismo.', true, `<p class="band-sub">Por eso no voy a hacer un copia y pega de la estrategia de un cliente al que le ha ido bien, ni a recomendarte la última estrategia que enseñan los gurús americanos.</p><p class="band-sub strong-w">Primero entiendo tu negocio. Luego decidimos qué vamos a hacer.</p>`)}
+</section>
 
 ${marquee('Más de un millón de seguidores entre todos ellos', true)}
 <section class="contact-box wide" id="contacto">
