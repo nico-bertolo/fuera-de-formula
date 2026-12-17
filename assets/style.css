@@ -153,7 +153,7 @@ b,strong,.strong{font-weight:600;color:var(--ink)}
 
 /* ---------- piezas visuales ---------- */
 .bleed{width:100vw;margin-left:calc(50% - 50vw)}
-.wide{width:min(1040px,calc(100vw - 48px));margin-left:50%;transform:translateX(-50%)}
+.wide{--w:min(1040px,calc(100vw - 48px));width:var(--w);max-width:none;margin-left:calc(50% - var(--w) / 2);margin-right:0}
 .eyebrow{align-self:flex-start;width:fit-content;display:inline-flex;align-items:center;gap:8px;font-size:13px!important;font-weight:600;letter-spacing:-.01em;color:#111!important;margin:0 0 14px!important;padding:6px 12px;border-radius:999px;background:var(--yellow)}
 .js .letter p.eyebrow{opacity:1;transform:none;filter:none}
 
@@ -221,7 +221,7 @@ b,strong,.strong{font-weight:600;color:var(--ink)}
   .stats-in{grid-template-columns:1fr 1fr;gap:32px 20px}
 }
 @media (max-width:640px){
-  .wide{width:calc(100vw - 32px)}
+  .wide{--w:calc(100vw - 32px)}
   .grid.pains,.grid.org,.grid.outs{grid-template-columns:1fr}
   .band,.manifesto,.stats{border-radius:26px;width:calc(100vw - 16px);margin-left:calc(50% - 50vw + 8px);padding-left:24px;padding-right:24px}
   .manifesto{text-align:left}
@@ -444,6 +444,6 @@ html.lenis,html.lenis body{height:auto}
   .tall-pic{height:50vh}
   .bento{gap:8px}
   .box.pic{min-height:260px}
-  .contact-box{margin-left:-12px;margin-right:-12px}
+  .contact-box.wide{--w:calc(100vw - 16px)}
   .mq-label{padding:0 20px}
 }
